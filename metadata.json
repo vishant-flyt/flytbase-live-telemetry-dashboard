@@ -1,0 +1,5 @@
+{
+  "name": "FlytBase Live Dashboard",
+  "description": "Real-time global drone operations dashboard for office displays",
+  "requestFramePermissions": []
+}

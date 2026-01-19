@@ -1,0 +1,33 @@
+{
+    "mcpServers": {
+        "supabase": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@supabase/mcp-server-supabase@latest",
+                "--access-token",
+                "sbp_6b0a0f831753ab17dd71a9e0d26c18d8ba0ded10"
+            ]
+        },
+        "dash0": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "https://api.us-west-2.aws.dash0.com/mcp",
+                "--header",
+                "Authorization: Bearer ${DASH0_AUTH_TOKEN}"
+            ],
+            "env": {
+                "DASH0_AUTH_TOKEN": "auth_SgWj07FZDusc6hJpdoKnAIqMRE0V2IPw"
+            }
+        },
+        "flowlens-mcp": {
+            "command": "flowlens-mcp-server",
+            "type": "stdio",
+            "env": {
+                "FLOWLENS_MCP_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYWdlbnRpYy5haSIsImF1ZGllbmNlIjoiRmxvd0xlbnMgTUNQIFNlcnZlciIsImVtYWlsIjoidmlzaGFudC5zaGFoQGZseXRiYXNlLmNvbSIsInNjb3BlIjoiKiIsImV4cCI6MTgwMDM0ODgyMywiYWdlbnQiOiJDTEFVREVfQ09ERSJ9.4yDympSQXgVdb52VzCpFHnyCnB-kMN0XI3nWVKNp5wA"
+            }
+        }
+    }
+}
