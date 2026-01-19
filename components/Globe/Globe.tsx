@@ -122,7 +122,7 @@ export const Globe = ({ sites }: { sites: SiteLocation[] }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const globeRef = useRef<any>(null);
   const dronesRef = useRef<FlyingDrone[]>([]);
-  const animationFrameRef = useRef<number>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
   const [hoveredSite, setHoveredSite] = useState<SiteLocation | null>(null);
   const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
 

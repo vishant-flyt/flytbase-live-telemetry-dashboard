@@ -1,18 +1,30 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import CountUp from 'react-countup';
-import { Globe } from './components/Globe/Globe';
-import { SidebarMetric, OverlayMetric, MiniStat } from './components/Metrics/MetricsBar';
-import { EventFeed } from './components/EventFeed/EventFeed';
-import { ActiveSites } from './components/Sidebar/ActiveSites';
-import { ChartsSection } from './components/Charts/ChartsSection';
-import { TopOrgsBarChart } from './components/Charts/TopOrgsBarChart';
-import { fetchSiteLocations } from './services/locationsService';
-import { connectSocket } from './services/socketService';
-import { fetchLiveTrends, fetchDashboardMetrics, fetchDashboardEvents, fetchTopOrganizations, TopOrganization } from './api/trends';
-import { DashboardMetrics, DashboardEvent, SiteLocation, ServiceStatus, TrendData } from './types';
+import dynamic from 'next/dynamic';
+import { SidebarMetric, OverlayMetric, MiniStat } from './Metrics/MetricsBar';
+
+// Dynamically import Globe with SSR disabled (Three.js/WebGL needs window)
+const Globe = dynamic(() => import('./Globe/Globe').then(mod => ({ default: mod.Globe })), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center h-full">
+      <div className="text-[#00D4FF]">Loading Globe...</div>
+    </div>
+  ),
+});
+import { EventFeed } from './EventFeed/EventFeed';
+import { ActiveSites } from './Sidebar/ActiveSites';
+import { ChartsSection } from './Charts/ChartsSection';
+import { TopOrgsBarChart } from './Charts/TopOrgsBarChart';
+import { fetchSiteLocations } from '../services/locationsService';
+import { connectSocket } from '../services/socketService';
+import { fetchLiveTrends, fetchDashboardMetrics, fetchDashboardEvents, fetchTopOrganizations, TopOrganization } from '../api/trends';
+import { DashboardMetrics, DashboardEvent, SiteLocation, ServiceStatus, TrendData } from '../types';
 import { Activity, Zap } from 'lucide-react';
 
-function App() {
+export function DashboardContent() {
   const [sites, setSites] = useState<SiteLocation[]>([]);
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [events, setEvents] = useState<DashboardEvent[]>([]);
@@ -234,5 +246,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

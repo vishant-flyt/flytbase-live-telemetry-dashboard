@@ -1,13 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
 if (!supabaseUrl || !supabaseKey) {
   console.error('❌ Missing Supabase environment variables!');
   console.error('Please create .env.local with:');
-  console.error('VITE_SUPABASE_URL=your_url');
-  console.error('VITE_SUPABASE_ANON_KEY=your_key');
+  console.error('NEXT_PUBLIC_SUPABASE_URL=your_url');
+  console.error('NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key');
 }
 
 const supabase = createClient(supabaseUrl, supabaseKey, {
